@@ -1,0 +1,6 @@
+id: section-03
+number: 3
+title: 应用例
+status: available
+estimatedMinutes: 25
+keywords: [常微分方程, 阶跃响应, 时移, 初值]

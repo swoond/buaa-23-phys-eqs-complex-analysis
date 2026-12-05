@@ -1,0 +1,8 @@
+id: section-01
+number: 1
+important: true
+title: 齐次方程的分离变数法
+status: available
+estimatedMinutes: 50
+keywords: [分离变数, 热方程, 波动方程, 本征值问题, 模态衰减, 正交性, 正弦展开, 驻波]
+experiments: [heat-rod]

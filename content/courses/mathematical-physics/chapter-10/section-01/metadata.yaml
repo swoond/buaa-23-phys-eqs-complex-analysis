@@ -1,0 +1,7 @@
+id: section-01
+number: 1
+title: 轴对称球函数
+status: available
+estimatedMinutes: 27
+keywords: [轴对称球函数, 勒让德多项式, Rodrigues, 正交性]
+experiments: [legendre-polynomials]

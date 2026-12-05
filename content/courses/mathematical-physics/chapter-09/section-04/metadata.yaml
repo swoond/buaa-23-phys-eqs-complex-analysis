@@ -1,0 +1,8 @@
+id: section-04
+number: 4
+important: true
+title: 施图姆–刘维尔本征值问题
+status: available
+estimatedMinutes: 50
+keywords: [施图姆–刘维尔, Sturm–Liouville, 本征值, 带权正交性, 瑞利商, 奇异端点, 贝塞尔零点]
+experiments: [sturm-orthogonality]

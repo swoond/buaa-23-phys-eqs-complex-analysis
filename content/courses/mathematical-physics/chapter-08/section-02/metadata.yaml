@@ -1,0 +1,7 @@
+id: section-02
+number: 2
+title: 非齐次振动方程和输运方程
+status: available
+estimatedMinutes: 50
+keywords: [非齐次振动, 受迫模态, 杜阿梅尔积分, Duhamel, 共振, 输运方程, 特征线, 模态投影]
+experiments: [forced-mode-response]

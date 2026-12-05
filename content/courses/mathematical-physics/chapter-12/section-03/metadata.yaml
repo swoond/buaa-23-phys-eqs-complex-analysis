@@ -1,0 +1,6 @@
+id: section-03
+number: 3
+title: 含时间的格林函数
+status: available
+estimatedMinutes: 25
+keywords: [时变格林函数, 因果核, 热核, Duhamel原理]

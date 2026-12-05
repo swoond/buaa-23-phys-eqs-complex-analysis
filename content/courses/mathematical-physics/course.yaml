@@ -1,0 +1,10 @@
+id: mathematical-physics
+title: 数学物理方法
+language: zh-CN
+parts:
+  - id: complex-and-transforms
+    title: 复变函数与积分变换
+    chapters: [chapter-01, chapter-02, chapter-03, chapter-04, chapter-05, chapter-06]
+  - id: mathematical-physics-equations
+    title: 数学物理方程
+    chapters: [chapter-07, chapter-08, chapter-09, chapter-10, chapter-11, chapter-12, chapter-13]

@@ -1,0 +1,7 @@
+id: section-05
+number: 5
+title: 分离变数法小结
+status: available
+estimatedMinutes: 44
+keywords: [分离变数小结, 本征函数展开, 零模态, 归一化, 兼容条件, 误差检查, 适用范围]
+experiments: [mode-response-types]

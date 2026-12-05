@@ -1,0 +1,8 @@
+id: section-02
+number: 2
+important: true
+title: 定解条件
+status: available
+estimatedMinutes: 58
+keywords: [初始条件, 边界条件, 第一类边界条件, 第二类边界条件, 第三类边界条件, Dirichlet, Neumann, Robin, 衔接条件, 定解条件, 适定性, 可解条件]
+experiments: [steady-boundary-types, boundary-eigenmodes]

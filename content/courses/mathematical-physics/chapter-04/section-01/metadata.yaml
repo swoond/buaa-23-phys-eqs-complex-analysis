@@ -1,0 +1,7 @@
+id: section-01
+number: 1
+title: 留数定理
+status: available
+estimatedMinutes: 45
+keywords: [留数定理, 绕数, 简单极点, 主部系数, 高阶极点, 留数公式, 洛朗系数, 无穷远留数, 留数总和为零, m阶极点导数公式, 展开法]
+experiments: [residue-contour]

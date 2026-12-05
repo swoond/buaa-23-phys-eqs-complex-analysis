@@ -1,0 +1,6 @@
+id: section-02
+number: 2
+title: 常点邻域上的级数解法
+status: available
+estimatedMinutes: 44
+keywords: [常点, 幂级数解, Airy方程, 递推关系, 勒让德多项式, 级数截断, 收敛半径]

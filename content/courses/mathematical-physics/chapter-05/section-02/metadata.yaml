@@ -1,0 +1,7 @@
+id: section-02
+number: 2
+title: 傅里叶积分与傅里叶变换
+status: available
+estimatedMinutes: 45
+keywords: [傅里叶积分, 傅里叶变换, 逆变换, 矩形脉冲, sinc, 角频率, 卷积, 帕塞瓦尔等式, 缩放与平移, 三角形式, 积分性质, 对偶形式, 多重傅里叶变换, 常用变换对]
+experiments: [fourier-pulse]

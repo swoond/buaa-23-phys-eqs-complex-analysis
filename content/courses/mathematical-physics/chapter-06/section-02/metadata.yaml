@@ -1,0 +1,7 @@
+id: section-02
+number: 2
+title: 拉普拉斯变换的反演
+status: available
+estimatedMinutes: 26
+keywords: [拉普拉斯反演, Bromwich, 极点, 部分分式, 冲激响应, 原函数存在定理, 留数反演, 初值终值定理]
+experiments: [laplace-poles]

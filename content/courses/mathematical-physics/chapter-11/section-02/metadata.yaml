@@ -1,0 +1,7 @@
+id: section-02
+number: 2
+title: 贝塞尔方程
+status: available
+estimatedMinutes: 27
+keywords: [贝塞尔方程, Bessel, 级数, 正零点, Frobenius]
+experiments: [bessel-zeros]

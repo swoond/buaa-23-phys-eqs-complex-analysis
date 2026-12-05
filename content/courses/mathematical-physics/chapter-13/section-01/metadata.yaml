@@ -1,0 +1,6 @@
+id: section-01
+number: 1
+title: 傅里叶变换法
+status: available
+estimatedMinutes: 25
+keywords: [傅里叶变换法, 无界热方程, 傅里叶乘子, 高斯卷积]

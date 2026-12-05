@@ -1,0 +1,7 @@
+id: section-01
+number: 1
+title: 傅里叶级数
+status: available
+estimatedMinutes: 45
+keywords: [傅里叶级数, 正交, 方波, 吉布斯现象, 复指数形式, 收敛定理, 帕塞瓦尔等式, 一般周期, 狄利克雷条件, 余弦级数, 正弦级数]
+experiments: [fourier-series]

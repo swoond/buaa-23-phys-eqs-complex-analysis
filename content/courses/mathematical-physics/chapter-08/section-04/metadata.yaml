@@ -1,0 +1,7 @@
+id: section-04
+number: 4
+title: 泊松方程
+status: available
+estimatedMinutes: 48
+keywords: [泊松方程, 拉普拉斯方程, 矩形区域, 双重正弦展开, 静态源, 截断误差, 兼容条件]
+experiments: [poisson-rectangle]

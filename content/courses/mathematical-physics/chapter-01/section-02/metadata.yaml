@@ -1,0 +1,7 @@
+id: section-02
+number: 2
+title: 复变函数
+status: available
+estimatedMinutes: 40
+keywords: [复平面映射, 网格映射, 定义域, 像集, 原像, 区域, 单连通, 简单闭曲线, 复指数, 复三角函数, 连续性, exponential]
+experiments: [complex-grid]

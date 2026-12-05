@@ -1,0 +1,7 @@
+id: section-04
+number: 4
+title: 达朗贝尔公式与定解问题
+status: available
+estimatedMinutes: 52
+keywords: [达朗贝尔公式, 行波, 特征变量, 影响区间, 依赖区域, 奇延拓, 偶延拓, 反射系数, 泊松公式]
+experiments: [half-line-reflection]

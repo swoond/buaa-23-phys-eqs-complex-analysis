@@ -1,0 +1,5 @@
+id: chapter-05
+number: 5
+important: true
+title: 傅里叶变换
+sections: [section-01, section-02, section-03]

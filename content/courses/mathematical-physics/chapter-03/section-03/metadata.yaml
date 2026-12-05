@@ -1,0 +1,7 @@
+id: section-03
+number: 3
+title: 泰勒级数展开
+status: available
+estimatedMinutes: 45
+keywords: [泰勒展开, 柯西公式, 余项, 指数函数, 展开唯一性, 零点阶数, 收敛半径与奇点]
+experiments: [taylor-series]

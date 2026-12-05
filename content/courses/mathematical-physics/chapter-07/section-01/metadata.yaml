@@ -1,0 +1,7 @@
+id: section-01
+number: 1
+title: 数学物理方程的导出
+status: available
+estimatedMinutes: 48
+keywords: [波动方程, 热方程, 质量守恒, 弦振动, 纵振动, 泊松方程, 拉普拉斯方程, 传输线方程, 微元法]
+experiments: [wave-string]

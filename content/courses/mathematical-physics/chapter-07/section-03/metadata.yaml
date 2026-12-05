@@ -1,0 +1,7 @@
+id: section-03
+number: 3
+title: 数学物理方程的分类
+status: available
+estimatedMinutes: 46
+keywords: [椭圆型, 双曲型, 抛物型, 主部, 判别式, 特征线, 标准形式, 极值原理, 混合型]
+experiments: [characteristic-lines]

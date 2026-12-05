@@ -1,0 +1,7 @@
+id: section-01
+number: 1
+title: 复数与复数运算
+status: available
+estimatedMinutes: 20
+keywords: [复平面, 虚数单位, 模, 幅角, 共轭, 欧拉公式, Euler, Arg, atan2]
+experiments: [complex-plane]

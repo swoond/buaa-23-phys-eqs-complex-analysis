@@ -1,0 +1,7 @@
+id: section-01
+number: 1
+title: 复变函数的积分
+status: available
+estimatedMinutes: 40
+keywords: [复积分, 路径参数, ML估计, 复线积分, 弧长, 积分性质, 圆周积分]
+experiments: [complex-paths]

@@ -1,0 +1,7 @@
+id: section-03
+number: 3
+title: 导数
+status: available
+estimatedMinutes: 40
+keywords: [复导数, 复差商, 方向, 柯西–黎曼方程, 求导法则, 链式法则, 极坐标柯西–黎曼, 伸缩率, 转角]
+experiments: [complex-derivative]

@@ -1,0 +1,7 @@
+id: section-03
+number: 3
+title: 非齐次边界条件的处理
+status: available
+estimatedMinutes: 46
+keywords: [非齐次边界, 边界提升, 稳态分解, 线性提升, 第三类边界, 初值修正]
+experiments: [boundary-lifting]

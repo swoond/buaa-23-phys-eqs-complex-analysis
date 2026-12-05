@@ -1,0 +1,7 @@
+id: section-01
+number: 1
+important: true
+title: 泊松方程的格林函数法
+status: available
+estimatedMinutes: 25
+keywords: [格林函数, 泊松方程, 点源, Dirichlet边界, 导数跳跃]

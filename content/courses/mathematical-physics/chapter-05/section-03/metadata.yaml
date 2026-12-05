@@ -1,0 +1,7 @@
+id: section-03
+number: 3
+title: δ 函数
+status: available
+estimatedMinutes: 45
+keywords: [狄拉克δ, 广义函数, 单位冲量, 高斯逼近, 筛选性质, 卷积, δ的傅里叶变换, 阶跃函数, 复合函数δ, 高维δ]
+experiments: [delta-pulse]
