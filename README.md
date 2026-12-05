@@ -1,2 +1,2 @@
-# buaa-phys-eq&complex-analysis-
+# buaa-phys-eq&complex-analysis
 面向理工类学生的数学物理方法学习平台，配合课本提供 13 章、53 节讲义与 23 个交互实验，讲清数学工具为何使用、公式如何推导。支持浏览器离线学习与 Windows 桌面运行，学习进度和笔记保存在本地
