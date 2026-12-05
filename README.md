@@ -6,7 +6,7 @@
 
 配合课本阅读，用关键推导、基础例题和交互实验，帮助理解数学工具为什么需要、公式为什么这样推导，以及怎样把方法用到具体问题中。
 
-内置 **13 章、53 节基础讲义与 23 个交互实验**，支持浏览器学习、PWA 离线访问和 Windows 桌面运行。
+内置 **13 章、53 节基础讲义与 27 个交互实验**，支持浏览器学习、PWA 离线访问和 Windows 桌面运行。
 
 **[下载 Windows x64 安装包](https://github.com/swoond/buaa-phys-eq-complex-analysis-/releases/latest/download/MathPhys-Lab-Windows-x64-Setup.exe)** · [查看版本记录](https://github.com/swoond/buaa-phys-eq-complex-analysis-/releases)
 
@@ -148,11 +148,11 @@ $env:MATHPHYS_BROWSER_CHANNEL = 'msedge'
 pnpm test:e2e
 ~~~
 
-当前测试集包含 34 项单元测试与 8 项端到端测试，其中包括断网后逐节加载 53 节教材和 23 个实验的检查。具体覆盖范围见[测试规范](docs/TESTING_STANDARD.md)。
+当前测试集包含 39 项单元测试与 9 项端到端测试，其中包括断网后逐节加载 53 节教材和 27 个实验的检查。具体覆盖范围见[测试规范](docs/TESTING_STANDARD.md)。
 
 ## 当前进展
 
-13 章、53 节基础讲义已开放阅读，23 个交互实验已注册。教材仍在逐节完善，正式发布前需要继续人工审校数学表述、适用条件、例题与参考资料。
+13 章、53 节基础讲义已开放阅读，27 个交互实验已注册。教材仍在逐节完善，正式发布前需要继续人工审校数学表述、适用条件、例题与参考资料。
 
 浏览器生产版和 Windows 桌面版已完成本机验证。Windows 离线安装还需在未预装 WebView2 的干净目标环境中完成验收。各阶段的目标与验收条件见[开发路线](docs/ROADMAP.md)。
 

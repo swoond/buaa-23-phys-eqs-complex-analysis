@@ -10,13 +10,18 @@ import { boundaryEigenmodes, steadyBoundaryTypes } from '../../experiments/bound
 import { characteristicLines } from '../../experiments/characteristics'
 import { halfLineReflection } from '../../experiments/wave-reflection'
 import { boundaryLifting, forcedModeResponse, modeResponseTypes, poissonRectangle } from '../../experiments/separation'
+import { rootBranches } from '../../experiments/root-branches'
+import { laurentAnnulus } from '../../experiments/laurent-annulus'
+import { imageSource } from '../../experiments/image-source'
+import { heatFourier } from '../../experiments/heat-fourier'
 import type { ExperimentDefinition, ParameterValues } from './types'
 
 export const experiments = new Map<string, ExperimentDefinition>(
   [complexPlane, complexGrid, complexDerivative, complexPaths, taylorSeries, residueContour,
     fourierSeries, fourierPulse, deltaPulse, laplacePoles, heatRod, sturmOrthogonality, waveString,
     legendrePolynomials, besselZeros, steadyBoundaryTypes, boundaryEigenmodes, characteristicLines,
-    halfLineReflection, forcedModeResponse, boundaryLifting, poissonRectangle, modeResponseTypes]
+    halfLineReflection, forcedModeResponse, boundaryLifting, poissonRectangle, modeResponseTypes,
+    rootBranches, laurentAnnulus, imageSource, heatFourier]
     .map(definition => [definition.id, definition]),
 )
 

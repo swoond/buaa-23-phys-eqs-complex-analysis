@@ -13,7 +13,7 @@ describe('首期教材', () => {
     expect(sections).toHaveLength(53)
     expect(sections.filter(section => section.status === 'available')).toHaveLength(53)
     expect(new Set(sections.flatMap(section => section.experiments))).toEqual(new Set(experiments.keys()))
-    expect(experiments.size).toBe(23)
+    expect(experiments.size).toBe(27)
   })
 
   it('在介绍运算后给出已注册的实验、例题和练习', () => {
