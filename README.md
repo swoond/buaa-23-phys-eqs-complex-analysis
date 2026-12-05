@@ -8,7 +8,11 @@
 
 **[下载 Windows x64 安装包](https://github.com/swoond/buaa-phys-eq-complex-analysis-/releases/latest/download/MathPhys-Lab-Windows-x64-Setup.exe)** · [查看版本记录](https://github.com/swoond/buaa-phys-eq-complex-analysis-/releases)
 
-下载后双击安装包即可使用。安装包包含 WebView2 离线运行时。
+1. 下载并双击 `MathPhys-Lab-Windows-x64-Setup.exe`。
+2. 按安装向导完成安装。在完成页面保留「运行 MathPhys Lab」选项，然后点击「完成」。
+3. 之后可在 Windows 开始菜单搜索 **MathPhys Lab** 打开。
+
+安装包已包含 WebView2 离线运行时。安装和使用均无需 BAT 或命令行。目前安装包未签名，Windows 可能显示发布者提示。
 
 ## 功能
 
