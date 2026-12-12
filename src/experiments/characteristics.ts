@@ -99,7 +99,7 @@ export const characteristicLines = {
         : []
       return {
         kind: 'curves',
-        panels: [{ title: 'Tricomi 方程 y u_xx + u_yy = 0 的特征线（只存在于 y < 0）', xLabel: 'x', yLabel: 'y', yRange: [-window, window], curves: [
+        panels: [{ title: 'Tricomi 方程 y u_xx + u_yy = 0 的特征线（两族曲线在 y = 0 相切）', xLabel: 'x', yLabel: 'y', yRange: [-window, window], curves: [
           { name: '第一族 x = C + (2/3)(−y)^{3/2}', points: tricomiFamily(1, [-2, -1, 0, 1, 2]) },
           { name: '第二族 x = C − (2/3)(−y)^{3/2}', points: tricomiFamily(-1, [-2, -1, 0, 1, 2]) },
           { name: '过探针的特征线', points: throughProbe, style: 'dashed' },
@@ -109,7 +109,7 @@ export const characteristicLines = {
           { label: '探针处主部系数 (A, B, C)', value: `(${decimal(probeY)}, 0, 1)` },
           { label: '判别式 D = B² − AC = −y₀', value: decimal(discriminant) },
           { label: '探针处类型', value: typeLabels[type] },
-          { label: '过探针的两条特征线常数 C', value: probeY < 0 ? `${decimal(probeX - offset)}, ${decimal(probeX + offset)}` : '探针在 y ≥ 0，无实特征线' },
+          { label: '过探针的两条特征线常数 C', value: probeY < 0 ? `${decimal(probeX - offset)}, ${decimal(probeX + offset)}` : probeY === 0 ? '转换线上两族共用竖直切向' : '探针在 y > 0，无实特征线' },
         ],
         message: 'y > 0 时 D = −y < 0，方程为椭圆型，没有实特征线；y < 0 时为双曲型，特征线是半立方抛物线；y = 0 是类型转换线。跨声速流动中亚声速区对应椭圆型，超声速区对应双曲型。',
       }
@@ -144,7 +144,7 @@ export const characteristicLines = {
         ? '双曲型有两族实特征线，信息沿特征线传播，解在一点的值只依赖特征三角形内的初始数据。'
         : type === 'parabolic'
           ? '抛物型只有一族特征线。热方程的特征线是 t = 常数，恰好是给初值的直线，因此不能在 t = 0 上同时任意指定 u 与 u_t。'
-          : '椭圆型没有实特征线，解由区域边界上的值决定，不能把定解问题提在一条曲线上。',
+          : '椭圆型没有实特征线。例如在有界区域内求调和函数，可以给出整个边界上的函数值。',
     }
   },
 } satisfies ExperimentDefinition

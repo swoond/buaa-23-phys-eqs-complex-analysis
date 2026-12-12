@@ -73,7 +73,7 @@ function ExperimentPanel({ definition }: { definition: ExperimentDefinition }) {
     </>}
     {output?.kind === 'curves' && <>
       <Suspense fallback={<p className="plot-loading" role="status">正在加载实验图形…</p>}>
-        <CurvePlot panels={output.panels} />
+        <CurvePlot panels={output.panels} modeMap={output.modeMap} />
       </Suspense>
       <dl className="curve-readings">{output.readings.map(({ label, value }) => <div key={label}>
         <dt>{label}</dt><dd>{value}</dd>

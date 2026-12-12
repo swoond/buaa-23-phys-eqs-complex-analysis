@@ -189,6 +189,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .experiment-error { color: #962f26; background: #f8eae6; border-radius: 6px; padding: 7px 10px; }
 .grid-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; margin-bottom: 14px; }
 .curve-panels { display: grid; gap: 10px; }
+.mode-pair { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+.mode-map { display: grid; grid-template-rows: auto 1fr auto; }
+.mode-map svg { width: 100%; height: 280px; align-self: center; }
 .curve-plot { width: 100%; height: 280px; }
 .curve-readings { margin-top: 12px; font-size: .875rem; }
 .curve-readings > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 8px; padding: 6px 4px; border-bottom: 1px solid var(--line); }

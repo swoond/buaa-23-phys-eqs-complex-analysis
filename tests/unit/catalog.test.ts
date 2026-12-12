@@ -6,14 +6,21 @@ import { MarkdownLesson } from '../../src/features/reader/MarkdownLesson'
 import { experiments } from '../../src/engines/experiment/registry'
 
 describe('首期教材', () => {
-  it('按 13 章、53 节加载完整的基础教材', () => {
+  it('按 13 章、54 节加载教材，第九章补充节衔接球函数和柱函数', () => {
     expect(defaultCourse.parts).toHaveLength(2)
     expect(chaptersOf(defaultCourse).map(chapter => chapter.number)).toEqual(Array.from({ length: 13 }, (_, i) => i + 1))
     const sections = sectionsOf(defaultCourse)
-    expect(sections).toHaveLength(53)
-    expect(sections.filter(section => section.status === 'available')).toHaveLength(53)
+    expect(sections).toHaveLength(54)
+    expect(sections.filter(section => section.status === 'available')).toHaveLength(54)
+    const index = sections.findIndex(section => section.label === '9.5')
+    expect(sections.slice(index - 1, index + 2).map(section => section.label)).toEqual(['9.4', '9.5', '10.1'])
+    for (const section of sections.filter(item => item.label === '9.4' || item.label === '9.5')) {
+      for (const link of section.markdown.matchAll(/\(#\/learn\/([^)]+)\)/g)) {
+        expect(sections.some(target => target.key === link[1])).toBe(true)
+      }
+    }
     expect(new Set(sections.flatMap(section => section.experiments))).toEqual(new Set(experiments.keys()))
-    expect(experiments.size).toBe(27)
+    expect(experiments.size).toBe(29)
   })
 
   it('在介绍运算后给出已注册的实验、例题和练习', () => {

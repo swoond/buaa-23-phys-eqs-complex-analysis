@@ -1,32 +1,51 @@
 ## 外力进入每个模态后怎样求解
 
-当空间边界齐次、方程右侧有源项时，仍然可以用同一组空间本征函数：把未知函数和源项都投影到这组模态上，每个模态就变成一个有输入的常微分方程。**非齐次项不会破坏解耦，只会变成模态方程的右端。**
+设想用相同的节拍推一根两端固定的弦。第一次，左右两半同时向上推。第二次，左半向上、右半向下推。哪一次更容易激起中间有一个节点、两半反向运动的第二模态？
 
-**前置知识**：§8.1 的本征函数展开、常系数线性常微分方程的常数变易法、变上限积分求导。
+先看形状。第二模态在左半段为正、右半段为负，均匀向上的力在两半段的作用恰好抵消。方向相反的两股力却可以相互加强。再看节拍。即使形状合适，推得太快或太慢，振幅也未必持续增大。
 
-学完本节，你可以把非齐次波动方程和热方程化为模态方程并用杜阿梅尔积分求解，说明共振为什么表现为振幅随时间线性增长，并掌握一阶输运方程沿特征线的解法。
+**前置知识**是 §8.1 的正弦正交性和简谐振动。把本节拆成两个问题来学。先算每种形状分到了多少外力，再算这个力从过去到现在产生了多少位移。最后用同一思路看热源，并对照沿途累积的输运问题。
 
 ## 受迫弦的模态方程
 
-设 $u_{tt}-c^2u_{xx}=F(x,t)$，两端固定。把未知函数与源项都按固定端模态展开：
+设弦长为 $L$、波速为 $c>0$，两端固定。沿用 §7.1 的受力平衡，这里已把单位长度的外力除以线密度，记所得加速度为 $F(x,t)$，于是 $u_{tt}-c^2u_{xx}=F(x,t)$。记
+
+$$
+X_n(x)=\sin\frac{n\pi x}{L},\qquad
+-X_n''=\lambda_n X_n,\qquad \lambda_n=(n\pi/L)^2,\quad n\ge1 .
+$$
+
+**先试只有一种形状的力。** 若 $F=p(t)X_2(x)$，初位移和初速度都为零，试取 $u=q_2(t)X_2(x)$。代入得到 $(q_2''+c^2\lambda_2q_2)X_2=p(t)X_2$。比较同一形状的系数，就只剩一个受迫振子方程。
+
+**再处理一般外力。** 把未知函数与源项都按固定端模态展开：
 
 $$
 u(x,t)=\sum_{n=1}^{\infty}q_n(t)\sin\frac{n\pi x}{L},\qquad
 F(x,t)=\sum_{n=1}^{\infty}F_n(t)\sin\frac{n\pi x}{L},
 $$
 
-其中 $F_n(t)=\dfrac2L\int_0^LF(x,t)\sin(n\pi x/L)\,dx$。代入方程并利用正交性（每个 $\sin$ 只与同序号的一项配对），得到
+为什么要把外力也展开？代入后，左边第 $j$ 项为 $(q_j''+c^2\lambda_jq_j)X_j$。两边乘 $X_n$ 并对 $x$ 从 $0$ 积到 $L$，所有 $j\ne n$ 的项都因正交性消失。留下
+
+$$
+(q_n''+c^2\lambda_nq_n)\frac L2=\int_0^L F(x,t)X_n(x)\,\mathrm dx .
+$$
+
+两边除以 $L/2$。右端得到的数 $F_n(t)=\dfrac2L\int_0^LF(x,t)X_n(x)\,\mathrm dx$ 就叫外力在第 $n$ 个模态上的投影系数。于是
 
 $$
 q_n''+\omega_n^2q_n=F_n(t),\qquad \omega_n=\frac{cn\pi}{L}.
 $$
 
-这里的 $\omega_n^2$ 来自 $-c^2\partial_x^2$ 作用在第 $n$ 个正弦模态上，$F_n(t)$ 来自外力在该模态上的投影。因此只需把一个偏微分方程化为一族独立的常微分方程。若某个 $F_n$ 恒为零且该模态的两个初值都是零，它就不会被激发。
+例如开头的第一种推法 $F=p(t)$ 给出 $F_2=0$，第二种若取 $F=p(t)X_2$ 则 $F_2=p(t)$。若有非零初位移 $f$ 和初速度 $g$，用相同的投影算出 $q_n(0)=f_n$ 和 $q_n'(0)=g_n$。只有当外力投影与两个初值都为零，这个模态才始终静止。
 
 ## 杜阿梅尔积分
 
+假设只在时刻 $s$ 附近推了很短的时间 $\Delta s$。这一小次推动使模态速度增加约 $F_n(s)\Delta s$。它在此后贡献多少位移？
+
+回忆自由振动，从零位移、单位速度出发的解是 $K(\tau)=\sin(\omega_n\tau)/\omega_n$。分母保证 $K'(0)=1$。从施力到观测经过了 $\tau=t-s$，所以这次推动贡献约 $K(t-s)F_n(s)\Delta s$。把各段贡献相加，令时间间隔趋于零，就得到下式。
+
 :::theorem{title="受迫振子的杜阿梅尔公式"}
-零初值时 $q_n''+\omega_n^2q_n=F_n(t)$ 的解为
+设 $F_n$ 连续、$\omega_n>0$。零初值时 $q_n''+\omega_n^2q_n=F_n(t)$ 的解为
 
 $$
 q_n(t)=\int_0^t\frac{\sin\bigl(\omega_n(t-s)\bigr)}{\omega_n}F_n(s)\,\mathrm ds .
@@ -39,39 +58,55 @@ $$
 对积分求第一次导数，上端项为 $\sin0=0$，所以 $q_n'=\int_0^t\cos(\omega_n(t-s))F_n(s)\,ds$。再求一次导，上端项为 $\cos0\cdot F_n(t)=F_n(t)$，而被积式求导后给出 $-\omega_n^2q_n$。两项相加得到 $q_n''=F_n(t)-\omega_n^2q_n$。取 $t=0$ 时，原积分和一阶导数的积分区间长度都为零，因此 $q_n(0)=q_n'(0)=0$。
 :::
 
-**物理解释。** 核 $\sin(\omega_n(t-s))/\omega_n$ 是单位冲量在时刻 $s$ 作用后的自由响应（冲量响应），杜阿梅尔积分把持续的外力看成无穷多个小冲量的叠加。§12.4 将用冲量定理法系统处理这一思想。
+§12.4 会用冲量定理法继续研究这种叠加。
 
-**热方程的情形。** 对 $u_t-\alpha u_{xx}=F$，模态方程是一阶的 $q_n'+\alpha\lambda_nq_n=F_n$，其零初值解为
+## 换成热源，为什么正弦核变成指数核
+
+对两端保持零温的热杆，$u_t-\alpha u_{xx}=F$，$\alpha>0$。空间投影完全相同，时间方程却只剩一阶。令 $a=\alpha\lambda_n$，把 $q_n'+a q_n=F_n$ 乘以 $\mathrm e^{at}$，左边就能合成一个导数：
 
 $$
-q_n(t)=\int_0^t\mathrm e^{-\alpha\lambda_n(t-s)}F_n(s)\,\mathrm ds .
+(\mathrm e^{at}q_n)'=\mathrm e^{at}F_n,\qquad
+\mathrm e^{at}q_n(t)-q_n(0)=\int_0^t\mathrm e^{as}F_n(s)\,\mathrm ds .
 $$
 
-核变成指数衰减：越早的源项贡献越小，这与波动方程的"记忆不衰减"形成对比。
+除回 $\mathrm e^{at}$，得到
+
+$$
+q_n(t)=q_n(0)\mathrm e^{-at}+\int_0^t\mathrm e^{-a(t-s)}F_n(s)\,\mathrm ds .
+$$
+
+对同样大小的一次加热，经过的时间越长，今天能看到的贡献越小。这里用到了 $a>0$，绝热杆的常数模态要在 §8.5 单独处理。
 
 ## 共振为什么是振幅线性增长
 
-考虑单个模态 $q''+\omega^2q=F_0\cos(\omega t)$，零初值。直接用杜阿梅尔公式积分得
+回到弦。设 $q''+\omega_n^2q=F_0\cos(\omega t)$，零初值，$\omega\ge0$ 为驱动角频率。
+
+**先试不同频率。** 对余弦求两次导数后仍是同频余弦，因此试 $q_p=A\cos(\omega t)$。代入得 $(\omega_n^2-\omega^2)A=F_0$。为使 $q(0)=0$，再加上自由振动 $-A\cos(\omega_nt)$。两项的初速度都为零，合起来是
 
 $$
-q(t)=\frac{F_0}{2\omega}\,t\sin(\omega t).
+q(t)=\frac{F_0}{\omega_n^2-\omega^2}\bigl(\cos\omega t-\cos\omega_nt\bigr).
 $$
 
-也可以试设特解 $q_p=At\sin(\omega t)$。求两次导数后，含 $t\sin$ 的项在 $q_p''+\omega^2q_p$ 中抵消，剩下 $2A\omega\cos(\omega t)$，故 $A=F_0/(2\omega)$，且它恰好满足零初值。共振时线性增长的是**振幅包络**。能量 $E=\tfrac12(q'^2+\omega^2q^2)$ 的主导项为 $F_0^2t^2/8$。
+只要 $\omega\ne\omega_n$，响应有界。两频率接近时能看到忽强忽弱的拍。
 
-若驱动频率 $\omega\ne\omega_n$，杜阿梅尔积分给出
+**再让两个频率相等。** 原来的试解代回左边恒得零。改试 $q=At\sin(\omega_nt)$，求导时 $t$ 会多贡献一项：
 
 $$
-q(t)=\frac{F_0}{\omega_n^2-\omega^2}\bigl(\cos\omega t-\cos\omega_nt\bigr),
+q'=A\sin(\omega_nt)+A\omega_nt\cos(\omega_nt),\qquad
+q''+\omega_n^2q=2A\omega_n\cos(\omega_nt).
 $$
 
-振幅有界，表现为两个频率的拍。对**多个模态**的源，必须先投影判断哪个模态的 $F_n(t)$ 含有频率 $\omega_n$ 的分量，只有那个模态会共振。
+所以 $A=F_0/(2\omega_n)$，且两个初值都满足。此时 $q$ 在两条直线 $\pm |F_0|t/(2\omega_n)$ 之间振荡。线性增长的是**振幅包络**，位移仍会反复过零。能量 $\tfrac12(q'^2+\omega_n^2q^2)$ 的主导项为 $F_0^2t^2/8$。
+
+回看开头，即便均匀外力的频率恰好等于 $\omega_2$，它也不会使第二模态共振，因为 $F_2=0$。判断共振要同时检查空间投影和时间频率。
 
 :::note{title="有阻尼时共振振幅有限"}
 若模态方程带阻尼 $q''+2\gamma q'+\omega_n^2q=F_0\cos\omega t$，取 $\gamma>0$，稳态振幅为 $|F_0|/\sqrt{(\omega_n^2-\omega^2)^2+(2\gamma\omega)^2}$。若 $2\gamma^2<\omega_n^2$，峰值出现在 $\omega=\sqrt{\omega_n^2-2\gamma^2}$，其大小为 $|F_0|/(2\gamma\sqrt{\omega_n^2-\gamma^2})$。若 $2\gamma^2\ge\omega_n^2$，最大响应在 $\omega=0$ 处。
 :::
 
 ## 一阶输运方程作为对照
+
+想象一团染料以恒速 $c$ 随水移动。要知道它现在的浓度，可以沿着这团水走过的路线，把沿途增加的浓度累加起来。经过观测点 $(x,t)$ 的路线应满足 $x'(s)=c$ 和 $x(t)=x$，故在较早的 $s$ 时刻位于 $x-c(t-s)$。
 
 在无界直线上，$u_t+cu_x=F(x,t)$ 可以沿特征线 $x(s)=x-c(t-s)$ 积分，因为沿这条线的全导数正是右端：
 
@@ -86,11 +121,13 @@ $$
 u(x,t)=f(x-ct)+\int_0^tF\bigl(x-c(t-s),s\bigr)\,\mathrm ds .
 $$
 
-这里传播的是**沿特征线累积的源项**，没有模态、没有衰减，也没有共振。它属于双曲型方程的解法（§7.4），与抛物型的模态衰减形成鲜明对照。
+当 $F=0$ 时只剩 $f(x-ct)$。和 §7.4 相比，这里沿一条特征线回溯就够了，一阶方程也只需要一份初值。
 
 ## 交互实验
 
-把驱动频率比调到 $1$、阻尼调到 $0$，观察响应曲线随时间线性增长；再逐步加大阻尼，比较稳态振幅曲线的峰值如何降低并向低频一侧移动。下图给出稳态振幅随驱动频率的变化，标出当前工作点。注意无阻尼共振时振幅无界，图中按上限截断显示。
+实验取 $\omega_n=1,F_0=1$。频率比设为 $1$、阻尼设为 $0$，上图应为 $q=t\sin t/2$，在 $t=\pi,2\pi,\ldots$ 仍然过零。再把阻尼调到 $0.25$，下图在频率比 $1$ 处的稳态振幅应为 $1/(2\times0.25)=2$。
+
+下图纵轴显示到 $12$。无阻尼时自由振动不衰减，离开共振点后，下图给的是同频特解的振幅，上图还包含自由振动。不要把两张图的纵坐标直接等同。
 
 ::experiment{#forced-mode-response}
 
@@ -103,7 +140,7 @@ $$
 q_1(t)=\frac{F_0}{\omega_1^2}\bigl(1-\cos(\omega_1t)\bigr).
 $$
 
-恒力把弦拉向新的平衡位置，随后绕该位置振荡，振幅为 $2F_0/\omega_1^2$。
+新平衡位置是 $q_*=F_0/\omega_1^2$。减去它，得到 $q_1-q_*=-q_*\cos(\omega_1t)$。所以绕新平衡位置的振幅为 $|q_*|$，相对初始位置的最大偏移为 $2|q_*|$。
 :::
 
 :::example{title="例 2 · 常热源趋向稳态"}
@@ -117,7 +154,7 @@ $t\to\infty$ 时 $q_n\to F_n/(\alpha\lambda_n)$，正是泊松方程的解（§8
 :::
 
 :::example{title="例 3 · 均匀热源在固定端杆上的响应"}
-设 $F(x,t)=Q$ 为常数，两端固定。投影得 $F_n=2Q[1-(-1)^n]/(n\pi)$，只有奇数模态受激。于是
+设 $F(x,t)=Q$ 为常数，两端保持零温，初温为零。投影得 $F_n=2Q[1-(-1)^n]/(n\pi)$，只有奇数模态受激。于是
 
 $$
 u(x,t)=\sum_{n\ \text{奇}}\frac{2Q[1-(-1)^n]}{n\pi\,\alpha\lambda_n}
@@ -134,7 +171,7 @@ $$
 u(x,t)=f(x-ct)+F_0t .
 $$
 
-源项使解随时间均匀增长，而波形保持不变地向右平移。
+源项使解随时间均匀增长，而波形以速度 $c$ 平移。
 :::
 
 ## 常见错误与小结
@@ -151,7 +188,7 @@ $$
 
 1. 热方程只受第 $n$ 模态的常源 $F_n$，零初值下写出模态响应。
 2. 输运方程 $F=0$，初值 $f=\sin x$，写出解。
-3. 受迫模态 $q''+\omega_n^2q=F_0\cos(\omega t)$、$\omega\ne\omega_n$、零初值，写出解并说明最大振幅。
+3. 受迫模态 $q''+\omega_n^2q=F_0\cos(\omega t)$、$\omega\ne\omega_n$、零初值，写出解并给出位移绝对值的一个上界。
 4. 两端固定的弦受均匀外力 $F(x,t)=F_0$，哪些模态被激发？为什么？
 5. 模态方程 $q''+\omega_n^2q=F_0\cos(\omega t)$ 中，若 $\omega=\omega_n$ 且初值为零，用杜阿梅尔公式直接积分验证 $q=F_0t\sin(\omega_nt)/(2\omega_n)$。
 6. 说明为什么热方程的模态响应"忘记"早期源项，而波动方程不会。
@@ -159,13 +196,13 @@ $$
 :::solution{title="展开参考解答"}
 1. $q_n=F_n(1-\mathrm e^{-\alpha\lambda_n t})/(\alpha\lambda_n)$，其中固定端的 $\lambda_n>0$。
 2. $u(x,t)=\sin(x-ct)$。
-3. $q=\dfrac{F_0}{\omega_n^2-\omega^2}(\cos\omega t-\cos\omega_nt)$，最大振幅为 $2F_0/\lvert\omega_n^2-\omega^2\rvert$。
+3. $q=\dfrac{F_0}{\omega_n^2-\omega^2}(\cos\omega t-\cos\omega_nt)$。两个余弦之差的绝对值至多为 $2$，故 $|q(t)|\le 2|F_0|/|\omega_n^2-\omega^2|$。这个上界不一定能取到。
 4. 均匀力的投影系数 $F_n=2F_0[1-(-1)^n]/(n\pi)$，只有奇数模态非零；偶数模态与常函数正交。
-5. $\displaystyle\int_0^t\frac{\sin(\omega_n(t-s))}{\omega_n}F_0\cos(\omega_ns)\,ds=\frac{F_0}{2\omega_n}t\sin(\omega_nt)$，与试设特解的结果一致。
+5. 先用积化和差，$2\sin(\omega_n(t-s))\cos(\omega_ns)=\sin(\omega_nt)+\sin(\omega_n(t-2s))$。后一项关于 $s=t/2$ 反对称，积分为零。前一项与 $s$ 无关，积分后乘上 $t$，故 $q=F_0t\sin(\omega_nt)/(2\omega_n)$。
 6. 热方程的核 $\mathrm e^{-\alpha\lambda_n(t-s)}$ 随 $t-s$ 指数衰减，早期源项的贡献被压低；波动方程的核 $\sin(\omega_n(t-s))/\omega_n$ 幅度不随时间衰减，早期冲量的影响一直保留。
 :::
 
 ## 参考资料
 
-- [MIT OCW · PDEs and Separation of Variables](https://ocw.mit.edu/courses/es-1803-differential-equations-spring-2024/mites_1803_s24_topic25.pdf)，用于核对非齐次问题的模态方程与杜阿梅尔积分。
+- [波特兰州立大学 · Nonhomogeneous Problems](https://web.pdx.edu/~daescu/mth427_527/notes_weeks6-7.pdf)，对照第 6–7 页的受迫弦投影、周期驱动与共振。
 - [高等教育出版社 · 《数学物理方法》（第五版）目录](https://xuanshu.hep.com.cn/front/book/findBookDetails?bookId=61704c84938b7cc2960edca7)，用于核对 §8.2 的内容组织与术语。

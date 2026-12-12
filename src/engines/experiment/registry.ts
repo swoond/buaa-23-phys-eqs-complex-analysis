@@ -6,6 +6,7 @@ import { taylorSeries } from '../../experiments/taylor-series'
 import { deltaPulse, fourierPulse, fourierSeries, laplacePoles } from '../../experiments/transforms'
 import { heatRod, sturmOrthogonality, waveString } from '../../experiments/normal-modes'
 import { besselZeros, legendrePolynomials } from '../../experiments/special-functions'
+import { sphereLatitudes, membraneRings } from '../../experiments/axisymmetric-modes'
 import { boundaryEigenmodes, steadyBoundaryTypes } from '../../experiments/boundary-problems'
 import { characteristicLines } from '../../experiments/characteristics'
 import { halfLineReflection } from '../../experiments/wave-reflection'
@@ -21,7 +22,7 @@ export const experiments = new Map<string, ExperimentDefinition>(
     fourierSeries, fourierPulse, deltaPulse, laplacePoles, heatRod, sturmOrthogonality, waveString,
     legendrePolynomials, besselZeros, steadyBoundaryTypes, boundaryEigenmodes, characteristicLines,
     halfLineReflection, forcedModeResponse, boundaryLifting, poissonRectangle, modeResponseTypes,
-    rootBranches, laurentAnnulus, imageSource, heatFourier]
+    rootBranches, laurentAnnulus, imageSource, heatFourier, sphereLatitudes, membraneRings]
     .map(definition => [definition.id, definition]),
 )
 

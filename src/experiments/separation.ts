@@ -64,10 +64,10 @@ export const forcedModeResponse = {
         { label: 't = 20 时的响应', value: decimal(drivenMode(span, omega, gamma)) },
       ],
       message: resonance
-        ? '无阻尼且驱动频率等于固有频率：与 cos(ωt) 相比，sin(ωt) 的相位使驱动力持续做正功，振幅按 t·sin(ωt) 线性增长，这就是共振。'
+        ? '无阻尼且驱动频率等于固有频率：位移 q(t) = t·sin(t)/2 反复过零，振幅包络 t/2 线性增长。'
         : gamma === 0
-          ? '无阻尼但频率不匹配：响应是两个不同频率余弦之差，振幅有界，拍频周期为 2π/|ω − ωₙ|。'
-          : '有阻尼时瞬态部分按 e^{−γt} 衰减，响应趋于周期稳态；稳态振幅在 ω = √(1 − 2γ²) 处取最大值。',
+          ? '无阻尼且频率不匹配时，自由振动一直存在。下图只给同频特解的振幅，上图包含两个频率的振动。'
+          : '有阻尼时瞬态部分按 e^{−γt} 衰减，响应趋于周期稳态；稳态振幅在频率比 √max(1 − 2γ², 0) 处最大。峰值位置可能在图示范围左侧。',
     }
   },
 } satisfies ExperimentDefinition
@@ -92,7 +92,7 @@ export function liftingTerm(problem: LiftingProblem, x: number, time: number): n
   return (1 - x / length) * (a0 + a1 * time) + (x / length) * (b0 + b1 * time)
 }
 
-/** −b_t 在第 n 个正弦模态上的投影系数。 */
+/** b_t 的投影系数。剩余方程的源为 −b_t，在使用时取反。 */
 export function liftingSource(problem: LiftingProblem, n: number): number {
   const sign = n % 2 === 1 ? 1 : -1
   return (2 / (n * Math.PI)) * (problem.a1 + sign * problem.b1)
@@ -193,7 +193,9 @@ export function laplaceTop(a: number, b: number, x: number, y: number, terms: nu
   let sum = 0
   for (let n = 1; n <= 2 * terms - 1; n += 2) {
     const k = n * Math.PI / a
-    sum += (4 / (n * Math.PI)) * (Math.sinh(k * y) / Math.sinh(k * b)) * Math.sin(k * x)
+    // 同除以 exp(kb)，避免在窄高矩形的高阶参考解中出现 Infinity / Infinity。
+    const ratio = Math.exp(k * (y - b)) * Math.expm1(-2 * k * y) / Math.expm1(-2 * k * b)
+    sum += (4 / (n * Math.PI)) * ratio * Math.sin(k * x)
   }
   return sum
 }
@@ -218,11 +220,12 @@ export function truncationError(problem: RectangleProblem, a: number, b: number,
 }
 
 const referenceTerms = 40
+const maxRectangleTerms = 20
 
 export const poissonRectangle = {
   id: 'poisson-rectangle', title: '矩形区域的泊松与拉普拉斯级数解',
-  description: '比较截断项数不同的双重正弦级数解与高阶参考解，观察截断误差如何随项数下降。',
-  observation: '把截断项数从 1 逐步加大，观察剖面如何逼近参考解、误差曲线如何下降。', offline: true,
+  description: '每个展开方向保留前 N 个奇数指标。比较截断解和 N = 40 的参考解，观察内点网格上的最大偏差。',
+  observation: '先从 N = 1 调到 2，比较两种问题的非零模态个数，再观察剖面靠近上边时的偏差。', offline: true,
   parameters: [
     { kind: 'choice', id: 'problem', label: '问题', initial: 'poisson', choices: [
       { value: 'poisson', label: '泊松方程 −Δu = 1，四边为零' },
@@ -230,17 +233,17 @@ export const poissonRectangle = {
     ] },
     { kind: 'number', id: 'width', label: '矩形宽 a', initial: 1, min: 1, max: 3, step: 0.25 },
     { kind: 'number', id: 'height', label: '矩形高 b', initial: 1, min: 1, max: 3, step: 0.25 },
-    { kind: 'number', id: 'terms', label: '截断项数 N', initial: 3, min: 1, max: 20, step: 1 },
+    { kind: 'number', id: 'terms', label: '截断项数 N', initial: 3, min: 1, max: maxRectangleTerms, step: 1 },
     { kind: 'number', id: 'slice', label: '剖面位置 y₀/b', initial: 0.5, min: 0.05, max: 0.95, step: 0.05 },
   ],
   compute({ problem, width, height, terms, slice }): CurveOutput {
     if (problem !== 'poisson' && problem !== 'laplace') throw new RangeError('请选择有效的问题类型。')
-    if (!between(width, 1, 3) || !between(height, 1, 3) || !between(terms, 1, 20) || !Number.isInteger(terms)
+    if (!between(width, 1, 3) || !between(height, 1, 3) || !between(terms, 1, maxRectangleTerms) || !Number.isInteger(terms)
       || !between(slice, 0.05, 0.95)) {
       throw new RangeError('请在给定范围内设置矩形尺寸、截断项数和剖面位置。')
     }
     const y0 = slice * height
-    const errors: Point[] = Array.from({ length: 12 }, (_, index) => ({
+    const errors: Point[] = Array.from({ length: maxRectangleTerms }, (_, index) => ({
       x: index + 1,
       y: truncationError(problem, width, height, index + 1, referenceTerms),
     }))
@@ -261,7 +264,7 @@ export const poissonRectangle = {
         { label: '截断解在中心点', value: decimal(rectangleSolution(problem, width, height, center.x, center.y, terms), 6) },
         { label: '参考解在中心点', value: decimal(rectangleSolution(problem, width, height, center.x, center.y, referenceTerms), 6) },
         { label: '当前网格最大误差', value: decimal(errors[terms - 1].y, 6) },
-        { label: '非零模态个数', value: String(terms * terms) },
+        { label: '非零模态个数', value: String(problem === 'poisson' ? terms * terms : terms) },
       ],
       message: problem === 'poisson'
         ? '常源在两个方向上都只激发奇数模态，系数为 16/(mnπ²)，再除以本征值 λ_mn。项数增加时低频模态先稳定下来，剩余误差来自高频项。'

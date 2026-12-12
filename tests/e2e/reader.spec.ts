@@ -28,7 +28,7 @@ test('导航、数学公式和参考解答', async ({ page }) => {
   await page.getByText('展开参考解答').click()
   await expect(page.getByText('点在第三象限', { exact: false })).toBeVisible()
   await page.getByRole('link', { name: '课程总览' }).click()
-  await expect(page.getByText(/13 章 · 53 节 · \d+ 节开放/)).toBeVisible()
+  await expect(page.getByText(/13 章 · 54 节 · \d+ 节开放/)).toBeVisible()
   await page.getByRole('link', { name: /13\.2\s+拉普拉斯变换法/ }).click()
   await expect(page.getByRole('heading', { name: '拉普拉斯变换法', exact: true, level: 1 })).toBeVisible()
 })

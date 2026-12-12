@@ -199,7 +199,9 @@ export function interiorNodes(shape: (x: number) => number, length: number): num
   for (let i = 1; i <= steps; i++) {
     const x = length * i / steps
     const current = shape(x)
-    if (previous !== 0 && current !== 0 && previous * current < 0) nodes.push(length * (i - 0.5) / steps)
+    // 采样点恰好落在零点时也要计入，但始终排除两端。
+    if (current === 0 && i < steps) nodes.push(x)
+    else if (previous * current < 0) nodes.push(x - (length / steps) * current / (current - previous))
     previous = current
   }
   return nodes
@@ -208,7 +210,7 @@ export function interiorNodes(shape: (x: number) => number, length: number): num
 const eigenLabels: Record<EigenKind, string> = {
   dirichlet: '第一类 · 两端固定 X = 0',
   neumann: '第二类 · 两端自由 X′ = 0',
-  robin: '第三类 · 弹性支承 X′ + hX = 0（外法向）',
+  robin: '第三类 · 弹性支承 ∂ₙX + hX = 0',
 }
 
 export const boundaryEigenmodes = {
@@ -241,9 +243,9 @@ export const boundaryEigenmodes = {
     const spectrumPoints: Point[] = spectrum.map((item, j) => ({ x: j + 1, y: item.k }))
     const reference: Point[] = Array.from({ length: 7 }, (_, j) => ({ x: j, y: j * Math.PI / length }))
     const messages: Record<EigenKind, string> = {
-      dirichlet: '第一类（固定端）要求 X(0)=X(L)=0，本征值 kₙ=nπ/L，本征函数是正弦。',
+      dirichlet: '固定端要求 X(0)=X(L)=0，允许的正波数为 kₙ=nπ/L，本征值为 λₙ=kₙ²。正弦形状在两端为零。',
       neumann: '第二类（自由端）要求 X′(0)=X′(L)=0，本征函数是余弦；另有 k=0 对应常数模态，即整根弦的刚性平移。',
-      robin: '第三类（弹性支承）要求 X′(0)=hX(0)、X′(L)=−hX(L)，特征方程 (h²−k²)sin kL+2hk cos kL=0，本征值落在 ((n−1)π/L, nπ/L) 内；h→0 退化为自由端，h→∞ 退化为固定端。',
+      robin: '弹性支承要求 X′(0)=hX(0)、X′(L)=−hX(L)。第 n 个正波数位于 (n−1)π/L 和 nπ/L 之间。增大 h，波数趋近固定端的 nπ/L。减小 h，第一根趋近自由端的零模态。',
     }
     return {
       kind: 'curves',

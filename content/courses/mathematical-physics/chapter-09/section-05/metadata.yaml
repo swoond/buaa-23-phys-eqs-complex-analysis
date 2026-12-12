@@ -1,0 +1,7 @@
+id: section-05
+number: 5
+title: 从拉普拉斯与亥姆霍兹方程到球函数和柱函数
+status: available
+estimatedMinutes: 42
+keywords: [Laplace, Helmholtz, Legendre, Bessel, 拉普拉斯方程, 亥姆霍兹方程, 勒让德方程, 勒让德函数, 勒让德多项式, 贝塞尔方程, 贝塞尔函数, 球贝塞尔函数, 幂级数, 傅里叶–贝塞尔级数, 球函数, 柱函数, 节点圆]
+experiments: [sphere-latitudes, membrane-rings]

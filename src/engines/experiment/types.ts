@@ -59,6 +59,12 @@ export interface CurvePanel {
 export interface CurveOutput extends ExperimentFeedback {
   kind: 'curves'
   panels: CurvePanel[]
+  modeMap?: {
+    geometry: 'sphere' | 'disk'
+    profile: Point[]
+    nodes: number[]
+    probe: Point
+  }
   readings: { label: string; value: string }[]
 }
 

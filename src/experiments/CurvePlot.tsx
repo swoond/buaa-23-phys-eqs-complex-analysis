@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import * as Plotly from 'plotly.js-basic-dist-min'
 import type { Data, Layout } from 'plotly.js'
-import type { CurvePanel } from '../engines/experiment/types'
+import type { CurveOutput, CurvePanel } from '../engines/experiment/types'
+import ModeMap from './ModeMap'
 
 const colors = ['#007454', '#3858be', '#ad4c28', '#73519b']
 
@@ -55,8 +56,9 @@ function CurveFigure({ panel }: { panel: CurvePanel }) {
   </figure>
 }
 
-export default function CurvePlot({ panels }: { panels: CurvePanel[] }) {
-  return <div className="curve-panels">
+export default function CurvePlot({ panels, modeMap }: Pick<CurveOutput, 'panels' | 'modeMap'>) {
+  return <div className={modeMap ? 'curve-panels mode-pair' : 'curve-panels'}>
+    {modeMap && <ModeMap {...modeMap} />}
     {panels.map(panel => <CurveFigure key={panel.title} panel={panel} />)}
   </div>
 }

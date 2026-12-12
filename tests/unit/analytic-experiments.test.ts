@@ -7,13 +7,13 @@ import { sample, trapezoid } from '../../src/engines/math/sampling'
 import { eigenvalue, heatMode, modeShape, waveMode } from '../../src/experiments/normal-modes'
 import { besselJ, legendre, positiveBesselZeros } from '../../src/experiments/special-functions'
 import {
-  boundaryResiduals, eigenPair, robinCharacteristic, robinWavenumbers, solveSteady,
+  boundaryResiduals, eigenPair, interiorNodes, robinCharacteristic, robinWavenumbers, solveSteady,
 } from '../../src/experiments/boundary-problems'
 import { characteristicSlopes, classify } from '../../src/experiments/characteristics'
 import { extendedPulse, halfLineSolution } from '../../src/experiments/wave-reflection'
 import {
   basisEigenvalue, basisShape, drivenMode, laplaceTop, liftingModal, liftingRemainder,
-  liftingSource, liftingSolution, liftingTerm, poissonConstant, rectangleSolution, steadyAmplitude,
+  liftingSource, liftingSolution, liftingTerm, poissonConstant, poissonRectangle, rectangleSolution, steadyAmplitude,
   truncationError,
 } from '../../src/experiments/separation'
 
@@ -126,7 +126,19 @@ describe('第 7 章定解问题实验', () => {
     expect(eigenPair({ kind: 'neumann', length, h: 1 }, 2).k).toBeCloseTo(Math.PI, 12)
   })
 
-  it('第三类本征值满足特征方程并落在 ((n−1)π/L, nπ/L) 内', () => {
+  it('内部节点计入恰好采到的零点，排除端点，并区分固定端和自由端', () => {
+    expect(interiorNodes(x => x * (x - 1) * (x - 2), 2)).toEqual([1])
+    for (const kind of ['dirichlet', 'neumann', 'robin'] as const) {
+      for (let n = 1; n <= 6; n++) {
+        const { shape } = eigenPair({ kind, length: 2, h: 1 }, n)
+        const nodes = interiorNodes(shape, 2)
+        expect(nodes).toHaveLength(kind === 'neumann' ? n : n - 1)
+        for (const x of nodes) expect(shape(x)).toBeCloseTo(0, 6)
+      }
+    }
+  })
+
+  it('第三类本征波数满足特征方程并落在 ((n−1)π/L, nπ/L) 内', () => {
     const length = 2
     const h = 1.25
     const wavenumbers = robinWavenumbers(length, h, 6)
@@ -135,7 +147,7 @@ describe('第 7 章定解问题实验', () => {
       expect(k).toBeGreaterThan(index * Math.PI / length)
       expect(k).toBeLessThan((index + 1) * Math.PI / length)
     })
-    // 弹性系数越大，本征值越接近固定端的 nπ/L。
+    // 弹性系数越大，波数越接近固定端的 nπ/L。
     const soft = robinWavenumbers(length, 0.25, 1)[0]
     const stiff = robinWavenumbers(length, 4, 1)[0]
     expect(soft).toBeLessThan(stiff)
@@ -244,6 +256,18 @@ describe('第 8 章分离变数法实验', () => {
     expect(truncationError('poisson', 1, 1, 12, 40)).toBeLessThan(truncationError('poisson', 1, 1, 1, 40))
     expect(truncationError('laplace', 1, 1, 12, 40)).toBeLessThan(truncationError('laplace', 1, 1, 1, 40))
     expect(rectangleSolution('poisson', a, b, 0.5, 0.5, 4)).toBe(poissonConstant(a, b, 0.5, 0.5, 4))
+  })
+
+  it('矩形实验在截断上限仍给出有限读数，并按展开方向统计模态', () => {
+    for (const problem of ['poisson', 'laplace'] as const) {
+      const result = poissonRectangle.compute({ problem, width: 1, height: 3, terms: 20, slice: 0.95 })
+      const readings = Object.fromEntries(result.readings.map(({ label, value }) => [label, value]))
+      expect(readings['非零模态个数']).toBe(problem === 'poisson' ? '400' : '20')
+      expect(Number(readings['当前网格最大误差'])).toBeCloseTo(truncationError(problem, 1, 3, 20, 40), 6)
+      expect(result.panels[1].curves[0].points).toHaveLength(20)
+    }
+    // 矩形再高，顶边中点的同阶部分和也不变。
+    expect(laplaceTop(1, 3, 0.5, 3, 40)).toBeCloseTo(laplaceTop(1, 1, 0.5, 1, 40), 12)
   })
 
   it('两类基底的本征函数满足端点条件与本征方程', () => {

@@ -10,7 +10,7 @@
 
 ## 教材对照
 
-- 课程沿用用户选定的 13 章、53 节。梁昆淼编《数学物理方法》第五版的出版社公开目录用于核对章节组织和术语。 [高等教育出版社目录](https://xuanshu.hep.com.cn/front/book/findBookDetails?bookId=61704c84938b7cc2960edca7)
+- 课程保留用户选定的 13 章、53 节的原编号。按用户要求在第九章末增加原创补充节 §9.5，合计 54 节。梁昆淼编《数学物理方法》第五版的出版社公开目录用于核对原章节组织和术语。 [高等教育出版社目录](https://xuanshu.hep.com.cn/front/book/findBookDetails?bookId=61704c84938b7cc2960edca7)
 - Mary L. Boas 的 Mathematical Methods in the Physical Sciences 第三版用作问题组织的补充参考。可对读第 1 章的级数与幂级数、第 2 和 14 章的复数与复函数、第 7 章的傅里叶方法，以及第 8、12、13 章的常微分方程、特殊函数与偏微分方程。 [Wiley 配套目录](https://bcs.wiley.com/he-bcs/Books?action=contents&bcsId=2585&itemId=0471198269)
 
 本轮根据两本书的公开章节结构扩充各节的原创推导和算例，已有的公开公式与讲义引用仍列在对应小节中。
