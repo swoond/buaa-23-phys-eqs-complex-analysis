@@ -10,6 +10,7 @@
     "frontendDist": "../dist-desktop"
   },
   "app": {
+    "withGlobalTauri": true,
     "appDirectoriesOverride": { "localData": "./study-data" },
     "windows": [
       {

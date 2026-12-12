@@ -132,6 +132,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .reading ul { list-style: disc; }
 .reading li + li { margin-top: .28em; }
 .reading a { color: #1f6448; text-decoration: underline; text-underline-offset: 3px; }
+.reference-error { display: block; color: #962f26; overflow-wrap: anywhere; user-select: text; }
 .reading .katex-display { overflow-x: auto; overflow-y: hidden; padding: 8px 3px; }
 .reading .katex { font-size: 1.08em; }
 .reading-table { margin: 16px 0; overflow-x: auto; border: 1px solid #d9e4d8; border-radius: 8px; }

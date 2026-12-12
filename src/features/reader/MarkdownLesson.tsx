@@ -1,5 +1,5 @@
 import type { Root } from 'mdast'
-import type { ReactNode } from 'react'
+import { useState, type MouseEvent, type ReactNode } from 'react'
 import Markdown from 'react-markdown'
 import remarkMath from 'remark-math'
 import remarkGfm from 'remark-gfm'
@@ -38,18 +38,42 @@ function Block({ kind, label, children }: { kind: string; label?: string; childr
   </aside>
 }
 
+type ReferenceProps = { href?: string; title?: string; children?: ReactNode }
+
+function ReferenceLink({ href, title, children }: ReferenceProps) {
+  const [error, setError] = useState('')
+  if (!href || !/^(?:https?:)?\/\//i.test(href)) {
+    return <a href={href} title={title}>{children}</a>
+  }
+
+  async function openReference(event: MouseEvent<HTMLAnchorElement>) {
+    const desktop = (window as Window & {
+      __TAURI__?: { core: { invoke(command: string, args: { url: string }): Promise<void> } }
+    }).__TAURI__
+    if (!desktop) return
+    event.preventDefault()
+    const url = event.currentTarget.href
+    setError('')
+    try {
+      await desktop.core.invoke('open_reference', { url })
+    } catch (reason) {
+      setError(`无法打开参考资料（${String(reason)}）。请复制网址到浏览器打开：${url}`)
+    }
+  }
+
+  return <>
+    <a href={href} title={title} target="_blank" rel="noopener noreferrer" onClick={openReference}>{children}</a>
+    {error && <span role="alert" className="reference-error">{error}</span>}
+  </>
+}
+
 export function MarkdownLesson({ section, imported }: { section: Section; imported?: boolean }) {
   const lines = section.markdown.split('\n')
   return <div className="reading">
     <Markdown remarkPlugins={[remarkMath, remarkGfm, remarkDirective, teachingBlocks]} rehypePlugins={[rehypeKatex]}
       components={{
         ...(imported ? { img: ({ alt }: { alt?: string }) => alt ? <span>{alt}</span> : null } : {}),
-        a({ href, title, children }) {
-          const external = /^(?:https?:)?\/\//i.test(href ?? '')
-          const openTab = external && import.meta.env.MODE !== 'desktop'
-          return <a href={href} title={title} target={openTab ? '_blank' : undefined}
-            rel={external ? 'noopener noreferrer' : undefined}>{children}</a>
-        },
+        a: ReferenceLink,
         h2({ node, children }) {
           const line = lines[(node?.position?.start.line ?? 0) - 1]
           const title = line?.startsWith('## ') ? line.slice(3) : String(children)

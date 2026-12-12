@@ -19,6 +19,31 @@ test('参考链接在独立标签打开并保留教材位置', async ({ context,
   await expect(reference).toBeInViewport()
 })
 
+test('桌面参考链接只提交一次，失败后可复制网址并重试', async ({ page, context }) => {
+  const requests: { command: string; url: string }[] = []
+  await page.exposeFunction('recordReference', (command: string, { url }: { url: string }) => {
+    requests.push({ command, url })
+    if (requests.length === 1) throw new Error('系统未能打开浏览器')
+  })
+  await page.addInitScript(() => {
+    Object.assign(window, { __TAURI__: { core: { invoke: Reflect.get(window, 'recordReference') } } })
+  })
+  await page.goto('/')
+  await page.getByRole('button', { name: '参考资料', exact: true }).click()
+  const original = page.url()
+  const reference = page.getByRole('link', { name: /NIST.*Complex Numbers/i })
+  const request = { command: 'open_reference', url: 'https://dlmf.nist.gov/1.9.i' }
+  await reference.click()
+  await expect(page.getByRole('alert')).toContainText(request.url)
+  expect(requests).toEqual([request])
+  await reference.press('Enter')
+  await expect.poll(() => requests).toEqual([request, request])
+  await expect(page.getByRole('alert')).toHaveCount(0)
+  await expect(page).toHaveURL(original)
+  await expect(reference).toBeInViewport()
+  expect(context.pages()).toHaveLength(1)
+})
+
 test('导航、数学公式和参考解答', async ({ page }) => {
   await page.goto('/')
   await expect(page.getByRole('heading', { level: 1, name: '复数与复数运算' })).toBeVisible()
