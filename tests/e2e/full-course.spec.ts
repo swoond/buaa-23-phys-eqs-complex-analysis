@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
 import { localCourse } from '../fixtures/local-course'
 
-test('断网后逐节渲染 54 节教材和 29 个实验', async ({ context, page }) => {
+test('断网后逐节渲染 54 节教材和 30 个实验', async ({ context, page }) => {
   test.setTimeout(90_000)
   await page.goto('/')
   await expect(page.getByRole('button', { name: '离线资源 · 离线可用' })).toBeVisible({ timeout: 20_000 })
@@ -29,7 +29,45 @@ test('断网后逐节渲染 54 节教材和 29 个实验', async ({ context, pag
       }
     })
   }
-  expect(experimentCount).toBe(29)
+  expect(experimentCount).toBe(30)
+})
+
+test('第十二章断网重载后核对细杆和半空间的格林函数', async ({ context, page }) => {
+  await page.goto('/#/learn/mathematical-physics/chapter-12/section-01')
+  await expect(page.getByRole('button', { name: '离线资源 · 离线可用' })).toBeVisible({ timeout: 20_000 })
+  await context.setOffline(true)
+  await page.reload()
+  const lesson = page.locator('.reading')
+  const lab = lesson.locator('.experiment')
+  const slider = (name: RegExp) => lab.getByRole('slider', { name })
+  const reading = (label: string) => lab.locator('.curve-readings > div').filter({ hasText: label }).locator('dd')
+  await expect(lab.locator('.cartesianlayer')).toHaveCount(2)
+  await expect(lesson).not.toContainText('$$')
+  await expect(lesson.locator('.katex-error')).toHaveCount(0)
+  await expect(reading('点源温升')).toHaveText('0.25')
+  await slider(/正弦级数项数/).fill('2')
+  await expect(reading('前 N 项')).toHaveText('0.202642')
+  await slider(/正弦级数项数/).fill('3')
+  await expect(reading('前 N 项')).toHaveText('0.225158')
+  await slider(/源点 ξ/).fill('0.25')
+  await expect(reading('点源温升')).toHaveText('0.125')
+  await expect(reading('均匀源温升')).toHaveText('0.125')
+  await slider(/源点 ξ/).fill('0.5')
+  await slider(/测温点 x/).fill('0.25')
+  await expect(reading('点源温升')).toHaveText('0.125')
+  await expect(reading('均匀源温升')).toHaveText('0.09375')
+  await lesson.getByRole('link', { name: /§12.2 的电像法/ }).click()
+  await expect(reading('外法向导数')).toHaveText('-0.0815')
+  await expect(reading('圆盘外向通量')).toHaveText('0.6838')
+  await expect(lesson).not.toContainText('$$')
+  await expect(lesson.locator('.katex-error')).toHaveCount(0)
+  await lab.getByRole('combobox').selectOption('neumann')
+  await expect(reading('边界势')).toHaveText('0.1273')
+  await expect(reading('外法向导数')).toHaveText('0')
+  await lab.getByRole('combobox').selectOption('dirichlet')
+  await slider(/源高 h/).fill('0.25')
+  await slider(/横向探针/).fill('1')
+  await expect(reading('圆盘外向通量')).toHaveText('0.917')
 })
 
 test('第九章断网核对正交、球面纬圈、圆膜节点与后续两章链接', async ({ context, page }) => {

@@ -3,6 +3,6 @@ number: 2
 important: true
 title: 用电像法求格林函数
 status: available
-estimatedMinutes: 23
-keywords: [电像法, 镜像点, 半空间, 接地平面]
+estimatedMinutes: 35
+keywords: [格林函数, 电像法, 镜像法, 镜像点, 半空间, 接地平面, 绝热边界, 外法向导数, 接地球, 球面反演, 通量]
 experiments: [image-source]

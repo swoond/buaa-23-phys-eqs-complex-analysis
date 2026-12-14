@@ -6,9 +6,9 @@
 
 配合课本阅读，用关键推导、基础例题和交互实验，帮助理解数学工具为什么需要、公式为什么这样推导，以及怎样把方法用到具体问题中。
 
-内置 **13 章、54 节基础讲义与交互实验**，支持浏览器学习、PWA 离线访问和 Windows 桌面运行。
+内置 **13 章、54 节讲义与 30 个交互实验**，支持浏览器学习、PWA 离线访问和 Windows 桌面运行。
 
-**[下载 Windows x64 安装包](https://github.com/swoond/buaa-phys-eq-complex-analysis-/releases/latest/download/MathPhys-Lab-Windows-x64-Setup.exe)** · [查看版本记录](https://github.com/swoond/buaa-phys-eq-complex-analysis-/releases)
+**[下载 Windows x64 安装包](https://github.com/swoond/buaa-23-phys-eqs-complex-analysis/releases/latest/download/MathPhys-Lab-Windows-x64-Setup.exe)** · [查看版本记录](https://github.com/swoond/buaa-23-phys-eqs-complex-analysis/releases)
 
 1. 下载并双击 `MathPhys-Lab-Windows-x64-Setup.exe`。
 2. 按安装向导完成安装。在完成页面保留「运行 MathPhys Lab」选项，然后点击「完成」。
@@ -18,11 +18,18 @@
 
 ## 更新日志
 
+### 2026-12-14 · v0.1.1
+
+- 第七至九章的 14 节讲义调整了标题和讲解顺序。从弦和热杆的对比入手，先计算简单模态，再推导一般公式。
+- 第九章补充了从圆膜到贝塞尔方程的推导，逐步演示幂级数配系数、指标根和带权投影。
+- Windows 离线安装包同步至 54 节讲义和 30 个实验，包含球面纬圈、圆膜节点圆和单位杆格林函数实验。更新前可在「离线资源」中导出学习记录。
+
 ### 2026-12-12
 
 - 完善第 7—9 章讲义及第 9 章补充内容。
 - 改进边界问题、特征线、分离变量和轴对称模态实验及图形。
 - 更新课程规范、开发路线和测试；类型检查、lint、45 项单元测试及生产构建通过。
+- 修订 §12.1、§12.2，新增单位杆格林函数实验，对照分段解与正弦级数。
 
 ## 功能
 
@@ -156,11 +163,11 @@ $env:MATHPHYS_BROWSER_CHANNEL = 'msedge'
 pnpm test:e2e
 ~~~
 
-当前测试集包含 39 项单元测试与 9 项端到端测试，其中包括断网后逐节加载 53 节教材和 27 个实验的检查。具体覆盖范围见[测试规范](docs/TESTING_STANDARD.md)。
+当前测试集包含 48 项单元测试与 13 项端到端测试，其中包括断网后逐节加载 54 节教材和 30 个实验的检查。具体覆盖范围见[测试规范](docs/TESTING_STANDARD.md)。
 
 ## 当前进展
 
-13 章、54 节基础讲义已开放阅读，交互实验已注册。教材仍在逐节完善，正式发布前需要继续人工审校数学表述、适用条件、例题与参考资料。
+原有 53 节基础讲义与第九章补充节 §9.5 均已开放阅读，30 个交互实验已注册。§9.5 对照球面纬圈和圆膜节点圆，衔接第十章球函数与第十一章柱函数。教材仍在逐节完善，正式发布前需要继续人工审校数学表述、适用条件、例题与参考资料。
 
 浏览器生产版和 Windows 桌面版已完成本机验证。Windows 离线安装还需在未预装 WebView2 的干净目标环境中完成验收。各阶段的目标与验收条件见[开发路线](docs/ROADMAP.md)。
 

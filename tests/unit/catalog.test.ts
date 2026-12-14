@@ -14,13 +14,13 @@ describe('首期教材', () => {
     expect(sections.filter(section => section.status === 'available')).toHaveLength(54)
     const index = sections.findIndex(section => section.label === '9.5')
     expect(sections.slice(index - 1, index + 2).map(section => section.label)).toEqual(['9.4', '9.5', '10.1'])
-    for (const section of sections.filter(item => item.label === '9.4' || item.label === '9.5')) {
+    for (const section of sections.filter(item => ['9.4', '9.5', '12.1', '12.2'].includes(item.label))) {
       for (const link of section.markdown.matchAll(/\(#\/learn\/([^)]+)\)/g)) {
         expect(sections.some(target => target.key === link[1])).toBe(true)
       }
     }
     expect(new Set(sections.flatMap(section => section.experiments))).toEqual(new Set(experiments.keys()))
-    expect(experiments.size).toBe(29)
+    expect(experiments.size).toBe(30)
   })
 
   it('在介绍运算后给出已注册的实验、例题和练习', () => {

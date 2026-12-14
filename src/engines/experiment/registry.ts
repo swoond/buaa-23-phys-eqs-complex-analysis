@@ -14,6 +14,7 @@ import { boundaryLifting, forcedModeResponse, modeResponseTypes, poissonRectangl
 import { rootBranches } from '../../experiments/root-branches'
 import { laurentAnnulus } from '../../experiments/laurent-annulus'
 import { imageSource } from '../../experiments/image-source'
+import { intervalGreen } from '../../experiments/interval-green'
 import { heatFourier } from '../../experiments/heat-fourier'
 import type { ExperimentDefinition, ParameterValues } from './types'
 
@@ -22,7 +23,7 @@ export const experiments = new Map<string, ExperimentDefinition>(
     fourierSeries, fourierPulse, deltaPulse, laplacePoles, heatRod, sturmOrthogonality, waveString,
     legendrePolynomials, besselZeros, steadyBoundaryTypes, boundaryEigenmodes, characteristicLines,
     halfLineReflection, forcedModeResponse, boundaryLifting, poissonRectangle, modeResponseTypes,
-    rootBranches, laurentAnnulus, imageSource, heatFourier, sphereLatitudes, membraneRings]
+    rootBranches, laurentAnnulus, intervalGreen, imageSource, heatFourier, sphereLatitudes, membraneRings]
     .map(definition => [definition.id, definition]),
 )
 

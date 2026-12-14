@@ -3,5 +3,6 @@ number: 1
 important: true
 title: 泊松方程的格林函数法
 status: available
-estimatedMinutes: 25
-keywords: [格林函数, 泊松方程, 点源, Dirichlet边界, 导数跳跃]
+estimatedMinutes: 50
+keywords: [格林函数, Green function, 泊松方程, 点源, Dirichlet边界, 导数跳跃, 分段法, 本征函数展开, 基本解, 调和修正, 傅里叶变换, 零模态]
+experiments: [interval-green]
